@@ -195,3 +195,49 @@ enum LeadStatus {
   INTERESTED
   CLOSED
 }
+
+
+// Provider registration collected in the field or from the public form.
+// Separate from User: most workers have no email or login yet.
+model PartnerLead {
+  id                String            @id @default(cuid())
+  serial            Int               @unique @default(autoincrement())
+  partnerType       PartnerType
+  name              String
+  phone             String            @unique
+  trade             String
+  area              String
+  experience        String
+  teamSize          Int?
+  source            String?
+  consentAt         DateTime
+  registeredBy      String?
+  status            PartnerLeadStatus @default(NEW)
+  idChecked         Boolean           @default(false)
+  referenceChecked  Boolean           @default(false)
+  workChecked       Boolean           @default(false)
+  safetyChecked     Boolean           @default(false)
+  backgroundChecked Boolean           @default(false)
+  notes             String?
+  verifiedBy        String?
+  verifiedAt        DateTime?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status])
+  @@index([trade])
+  @@map("partner_lead")
+}
+
+enum PartnerType {
+  WORKER
+  CONTRACTOR
+  SHOP
+}
+
+enum PartnerLeadStatus {
+  NEW
+  VERIFIED
+  ACTIVE
+  REJECTED
+}
