@@ -243,9 +243,9 @@ export default function Navbar({ userName, userEmail, userImage, userRole }: Nav
               />
             ) : (
               <>
-                <Link href="/join-as-partner">
+                <Link href="/provider-signup">
                   <button className="px-4 text-black py-2 border rounded-lg">
-                    Join as Partner
+                    Join as Provider
                   </button>
                 </Link>
 
@@ -369,9 +369,9 @@ export default function Navbar({ userName, userEmail, userImage, userRole }: Nav
   {/* ✅ BUTTONS (ONLY WHEN LOGGED OUT) */}
   {!userName && (
     <div className="space-y-3 mt-6">
-      <Link href="/join-as-partner" onClick={() => setOpen(false)}>
+      <Link href="/provider-signup" onClick={() => setOpen(false)}>
         <button className="w-full cursor-pointer text-black border border-gray-300 py-2 rounded-lg">
-          Join as Partner
+          Join as Provider
         </button>
       </Link>
 

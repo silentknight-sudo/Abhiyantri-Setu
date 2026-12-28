@@ -9,7 +9,6 @@ const PUBLIC_ROUTES = [
   "/contact",
   "/jobs",    // job listings browse page (not /jobs/post)
   "/ai",
-  "/join-as-partner", // partner registration form
 ];
 
 // Auth routes — logged-in users should not see these
